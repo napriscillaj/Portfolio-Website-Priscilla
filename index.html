@@ -1,0 +1,438 @@
+   <!DOCTYPE html>
+<html lang="en"> <head>
+    <meta charset="UTF-8"> <title>My Academic Portfolio</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        /* --- Global Styles --- */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            background-color: #FAF9F6; 
+            font-family: Verdana, sans-serif; 
+            color: #333;
+            margin: 0;
+            padding: 20px;
+        }
+
+        /* --- Main Container --- */
+        .container {
+            max-width: 700px;
+            margin: 20px auto;
+            background-color: #FFFFFF;
+            border: 2px solid #a3b8a5; 
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+            overflow: hidden; /* Added to keep images inside rounded corners */
+        }
+        
+        /* --- Header --- */
+        .header {
+            background-color: #e8f0e8;
+            padding: 20px;
+            border-bottom: 2px solid #a3b8a5;
+            border-radius: 6px 6px 0 0;
+            text-align: center;
+        }
+
+        .header h1 {
+            margin: 0;
+            color: #4a5c4e;
+        }
+        
+        .header p {
+            margin: 5px 0 0;
+            font-style: italic;
+        }
+
+        /* --- Content Area --- */
+        .content {
+            padding: 25px;
+        }
+        
+        h2 {
+            color: #4a5c4e;
+            border-bottom: 2px dashed #d1e0d1;
+            padding-bottom: 5px;
+        }
+        
+        .divider {
+            border: 0;
+            border-top: 1px dashed #d1e0d1;
+            margin: 30px 0;
+        }
+
+        /* --- Navigation Buttons --- */
+        .navigation {
+            text-align: center;
+            margin-bottom: 30px;
+            border: 1px solid #d1e0d1;
+            padding: 10px;
+            background-color: #f5f8f5;
+            border-radius: 5px;
+        }
+        
+        .nav-button {
+            display: inline-block;
+            background-color: #a3b8a5;
+            color: #FFFFFF;
+            padding: 10px 15px;
+            margin: 5px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.9em;
+            border: 2px solid #8da38d;
+            transition: background-color 0.2s;
+        }
+        
+        .nav-button:hover {
+            background-color: #8da38d;
+        }
+        
+        section {
+            padding-top: 10px; 
+        }
+
+        /* --- Subjects Grid --- */
+        .subject-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        
+        .subject-box {
+            background-color: #f5f8f5;
+            border: 1px dashed #a3b8a5;
+            /* padding: 15px;  <-- MODIFIED: Removed padding from box */
+            border-radius: 5px;
+        }
+        
+        /* NEW: Added this class to hold the text content */
+        .subject-content {
+            padding: 15px;
+        }
+        
+        .subject-content h3 { /* Modified selector */
+            margin: 0 0 10px 0;
+            color: #4a5c4e;
+        }
+        
+        /* --- Project Card Styling --- */
+        .project-card {
+            background: #fdfdfd;
+            border: 1px solid #d1e0d1;
+            border-radius: 5px;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+        }
+        .project-card h3 {
+            margin: 0 0 5px 0;
+            color: #4a5c4e;
+        }
+        .project-tag {
+            display: inline-block;
+            background-color: #e8f0e8;
+            color: #4a5c4e;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 0.8em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        /* --- Schedule Table Styling --- */
+        .schedule-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.9em;
+        }
+        .schedule-table th, .schedule-table td {
+            border: 1px dashed #a3b8a5;
+            padding: 10px;
+        }
+        .schedule-table th {
+            background-color: #f5f8f5;
+            color: #4a5c4e;
+        }
+        .schedule-table tr:nth-child(even) {
+            background-color: #fdfdfd;
+        }
+        
+        /* --- Resource List Styling --- */
+        .resource-list {
+            list-style: none;
+            padding-left: 0;
+        }
+        .resource-list li {
+            background: #f5f8f5;
+            border: 1px dashed #d1e0d1;
+            border-radius: 5px;
+            padding: 12px;
+            margin-bottom: 8px;
+        }
+        .resource-list a {
+            text-decoration: none;
+            font-weight: bold;
+            color: #4a5c4e;
+        }
+        .resource-list a:hover {
+            text-decoration: underline;
+        }
+
+        /* --- "About Me" Grid and Custom Lists --- */
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        .custom-list {
+            list-style: none;
+            padding-left: 0;
+        }
+        .custom-list li {
+            position: relative;
+            padding-left: 30px;
+            margin-bottom: 8px;
+        }
+        .custom-list li::before {
+            position: absolute;
+            left: 0;
+            top: 0px;
+            font-weight: bold;
+        }
+        .custom-list.likes li::before {
+            content: '🍃';
+        }
+        .custom-list.goals li::before {
+            content: '✨';
+        }
+
+        /* --- Footer --- */
+        .footer {
+            text-align: center;
+            font-size: 0.8em;
+            color: #888;
+            padding: 15px;
+            border-top: 1px solid #eee;
+        }
+        
+        /* --- Responsive --- */
+        @media (max-width: 600px) {
+            .subject-grid, .info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <div class="header">
+            <h1>My Academic Portfolio</h1>
+            <p>A simple overview of my studies</p>
+        </div>
+
+        <div class="content">
+            
+            <div class="navigation">
+                <a href="#home" class="nav-button">Home</a>
+                <a href="#subjects" class="nav-button">Subjects</a>
+                <a href="#projects" class="nav-button">Projects</a>
+                <a href="#schedule" class="nav-button">Schedule</a>
+                <a href="#resources" class="nav-button">Resources</a>
+                <a href="#about" class="nav-button">About Me</a>
+            </div>
+            
+            <section id="home">
+                <h2>Welcome!</h2>
+                <p>
+                    Hello and welcome to my portfolio. This site lists the subjects
+                    I am currently studying, featured projects, my schedule, and other
+                    information about my academic interests.
+                </p>
+                <p>
+                    Use the buttons above to navigate to the different sections.
+                </p>
+            </section>
+            
+            <hr class="divider">
+
+            <section id="subjects">
+                <h2>My Subjects</h2>
+                <p>Here are the main subjects I am focused on:</p>
+                
+                <div class="subject-grid">
+                    <div class="subject-box">
+                        <img 
+                            src="https://i.pinimg.com/1200x/65/fa/0c/65fa0c9f4780c918a126608bfaced4c4.jpg" 
+                            alt="Mathematics" 
+                            style="width: 100%; height: 120px; object-fit: cover; display: block; background-color: #e8f0e8;">
+                        
+                        <div class="subject-content"> <h3>Mathematics</h3>
+                            <p>Currently studying Algebra, Geometry, and introductory Calculus.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="subject-box">
+                        <img 
+                            src="https://via.placeholder.com/300x120/a3b8a5/FFFFFF?text=Science" 
+                            alt="Science" 
+                            style="width: 100%; height: 120px; object-fit: cover; display: block; background-color: #e8f0e8;">
+                        
+                        <div class="subject-content">
+                            <h3>Science</h3>
+                            <p>Focusing on Biology (Cellular Structures) and Chemistry (Basic Reactions).</p>
+                        </div>
+                    </div>
+                    
+                    <div class="subject-box">
+                        <img 
+                            src="https://via.placeholder.com/300x120/a3b8a5/FFFFFF?text=English" 
+                            alt="English" 
+                            style="width: 100%; height: 120px; object-fit: cover; display: block; background-color: #e8f0e8;">
+
+                        <div class="subject-content">
+                            <h3>English</h3>
+                            <p>Reading Shakespeare and writing analytical essays.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="subject-box">
+                        <img 
+                            src="https://via.placeholder.com/300x120/a3b8a5/FFFFFF?text=History" 
+                            alt="History" 
+                            style="width: 100%; height: 120px; object-fit: cover; display: block; background-color: #e8f0e8;">
+                            
+                        <div class="subject-content">
+                            <h3>History</h3>
+                            <p>Studying World War II and its global impact.</p>
+                        </div>
+                    </div>
+                </div>
+                <a href="#home" class="nav-button" style="margin-top: 20px;">Back to Home</a>
+            </section>
+            
+            <hr class="divider">
+            
+            <section id="projects">
+                <h2>Featured Projects</h2>
+                <p>A few major assignments I'm proud of:</p>
+                
+                <div class="project-card">
+                    <span class="project-tag">Science</span>
+                    <h3>Chemistry Lab Report: Titration</h3>
+                    <p>A detailed report on acid-base titration to find the concentration of an unknown solution.</p>
+                </div>
+                
+                <div class="project-card">
+                    <span class="project-tag">English</span>
+                    <h3>Essay: Themes in *Macbeth*</h3>
+                    <p>An analytical essay exploring the themes of ambition and guilt in Shakespeare's *Macbeth*.</p>
+                </div>
+                
+                <div class="project-card">
+                    <span class="project-tag">History</span>
+                    <h3>WWII Presentation</h3>
+                    <p>A group research project and presentation on the major turning points of the Pacific War.</p>
+                </div>
+                <a href="#home" class="nav-button" style="margin-top: 20px;">Back to Home</a>
+            </section>
+            
+            <hr class="divider">
+            
+            <section id="schedule">
+                <h2>Class Schedule (Partial)</h2>
+                <p>My typical morning schedule for the first half of the week.</p>
+                
+                <table class="schedule-table">
+                    <thead>
+                        <tr>
+                            <th>Time</th>
+                            <th>Monday</th>
+                            <th>Tuesday</th>
+                            <th>Wednesday</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th>09:00 AM</th>
+                            <td>Mathematics</td>
+                            <td>English</td>
+                            <td>Mathematics</td>
+                        </tr>
+                        <tr>
+                            <th>10:00 AM</th>
+                            <td>Science</td>
+                            <td>History</td>
+                            <td>Science</td>
+                        </tr>
+                        <tr>
+                            <th>11:00 AM</th>
+                            <td>Study Hall</td>
+                            <td>Science Lab</td>
+                            <td>English</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <a href="#home" class="nav-button" style="margin-top: 20px;">Back to Home</a>
+            </section>
+            
+            <hr class="divider">
+
+            <section id="resources">
+                <h2>Helpful Resources</h2>
+                <p>Links I find useful for my studies.</p>
+                <ul class="resource-list">
+                    <li><a href="#" target="_blank">Our School's Online Library</a></li>
+                    <li><a href="#" target="_blank">Khan Academy (Math & Science)</a></li>
+                    <li><a href="#" target="_blank">Purdue Online Writing Lab (OWL)</a></li>
+                    <li><a href="#" target="_blank">Google Calendar</a></li>
+                </ul>
+                <a href="#home" class="nav-button" style="margin-top: 20px;">Back to Home</a>
+            </section>
+            
+            <hr class="divider">
+
+            <section id="about">
+                <h2>About Me</h2>
+                <p>A little more information.</p>
+                
+                <div class="info-grid">
+                    <div class="info-box">
+                        <h3>Interests</h3>
+                        <ul class="custom-list likes">
+                            <li>Coding (like this site!)</li>
+                            <li>Reading sci-fi novels</li>
+                            <li>Biology</li>
+                            <li>K-Pop</li>
+                        </ul>
+                    </div>
+                    <div class="info-box">
+                        <h3>Goals & Notes</h3>
+                        <ul class="custom-list goals">
+                            <li>Learn more web design</li>
+                            <li>Improve my essay writing</li>
+                            <li>Get an A in Chemistry</li>
+                            <li>Please be kind!</li>
+                        </ul>
+                    </div>
+                </div>
+                <a href="#home" class="nav-button" style="margin-top: 20px;">Back to Home</a>
+            </section>
+
+        </div>
+        
+        <div class="footer">
+            <p>Your Name | 2025-2026</p>
+        </div>
+
+    </div>
+
+</body>
+</html>
